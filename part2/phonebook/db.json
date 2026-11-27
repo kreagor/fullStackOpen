@@ -24,6 +24,11 @@
       "name": "new person",
       "number": "098763562",
       "id": "tX_lWV9osrs"
+    },
+    {
+      "name": "second addition",
+      "number": "2972302723",
+      "id": "CPlVzU79EIE"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

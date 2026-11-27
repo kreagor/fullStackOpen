@@ -2,8 +2,7 @@ import { useState, useEffect } from 'react'
 import { AddPerson } from './components/AddPerson'
 import { Filter } from './components/Filter'
 import { DisplayPersons } from './components/DisplayPersons'
-import axios from 'axios'
-
+import phonebookService from './services/phonebook'
 const App = () => {
   const [persons, setPersons] = useState([]) 
   const [newName, setNewName] = useState('')
@@ -11,8 +10,7 @@ const App = () => {
   const [searchString, setSearchString] = useState('')
 
   useEffect(() => {
-    axios
-      .get('http://localhost:3001/persons')
+      phonebookService.getAll()
       .then(res => {
         setPersons(res.data)
       })
@@ -33,7 +31,7 @@ const App = () => {
           name: newName,
           number: newNumber
         }
-        axios.post('http://localhost:3001/persons', personObject)
+        phonebookService.create(personObject)
         setNewName('')
         setNewNumber('')
       }
