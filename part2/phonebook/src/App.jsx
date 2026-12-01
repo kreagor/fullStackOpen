@@ -18,10 +18,6 @@ const App = () => {
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    if (persons.find(entry => entry.name.toLowerCase() == newName.toLowerCase() )) {
-      alert(`${newName} is already in the phonebook`)
-      setNewName('')
-    } else {
       if (!newName) {
         alert('Name missing!')
       } else if (!newNumber) {
@@ -31,9 +27,20 @@ const App = () => {
           name: newName,
           number: newNumber
         }
-        phonebookService.create(personObject)
-        setNewName('')
-        setNewNumber('')
+        if (persons.find(person => person.name.toLowerCase() == newName.toLowerCase() )) {
+          if (confirm(`${newName} is already in the phonebook, replace existing number?`)) {
+            const updatePerson = persons.find(person => person.name.toLowerCase() == newName.toLowerCase() )
+            phonebookService.update(updatePerson.id, personObject)
+            setNewName('')
+            setNewNumber('')
+          } else {
+            setNewName('')
+            setNewNumber('')
+          }
+        } else {
+          phonebookService.create(personObject)
+          setNewName('')
+          setNewNumber('')
       }
     }
   }
