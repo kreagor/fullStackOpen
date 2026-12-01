@@ -50,8 +50,6 @@ const App = () => {
     setSearchString(event.target.value.toLowerCase())
   }
 
- 
-
   return (
     <div>
       <h2>Phonebook</h2>
@@ -69,9 +67,9 @@ const App = () => {
         </div>
       </form>
       <h2>Numbers</h2>
-      <div>
-        <DisplayPersons persons={persons} searchString={searchString}/>
-      </div>
+        <div>
+          <DisplayPersons persons={persons} searchString={searchString} />
+        </div>
     </div>
   )
 }
