@@ -2,12 +2,15 @@ import { useState, useEffect } from 'react'
 import { AddPerson } from './components/AddPerson'
 import { Filter } from './components/Filter'
 import { DisplayPersons } from './components/DisplayPersons'
+import { Notification } from './components/Notification'
 import phonebookService from './services/phonebook'
 const App = () => {
   const [persons, setPersons] = useState([]) 
   const [newName, setNewName] = useState('')
   const [newNumber, setNewNumber] = useState('')
   const [searchString, setSearchString] = useState('')
+  const [notificationMessage, setNotificationMessage] = useState(null)
+  
 
   useEffect(() => {
       phonebookService.getAll()
@@ -39,6 +42,12 @@ const App = () => {
           }
         } else {
           phonebookService.create(personObject)
+          setNotificationMessage(
+          `${newName} added`
+        )
+        setTimeout(() => {
+          setNotificationMessage(null)
+        }, 2000)
           setNewName('')
           setNewNumber('')
       }
@@ -60,6 +69,9 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
+      <div>
+        <Notification message={notificationMessage}/>
+      </div>
       <div>
         <Filter value={searchString} onChange={handleSearch}/>
       </div>
