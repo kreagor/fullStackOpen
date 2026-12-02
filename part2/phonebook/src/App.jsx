@@ -33,7 +33,17 @@ const App = () => {
         if (persons.find(person => person.name.toLowerCase() == newName.toLowerCase() )) {
           if (confirm(`${newName} is already in the phonebook, replace existing number?`)) {
             const updatePerson = persons.find(person => person.name.toLowerCase() == newName.toLowerCase() )
-            phonebookService.update(updatePerson.id, personObject)
+            phonebookService.update(updatePerson.id, personObject).then(res => {
+              console.log('UPDATE RES', res)
+            }).catch(error => {
+              console.log('error', error)
+              setNotificationMessage(`${newName} has already been removed from the server`
+        )},
+        setTimeout(() => {
+          setNotificationMessage(null)
+        }, 5000)
+              
+            )
             setNewName('')
             setNewNumber('')
           } else {
@@ -47,7 +57,7 @@ const App = () => {
         )
         setTimeout(() => {
           setNotificationMessage(null)
-        }, 2000)
+        }, 5000)
           setNewName('')
           setNewNumber('')
       }
